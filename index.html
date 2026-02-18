@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BLUND — Luksus-sengetøj i tyrkisk bomuld | blundcph.com</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ivory: #F5F0EB;
+    --warm-white: #FAF8F5;
+    --sand: #D4C5B2;
+    --clay: #B8A08A;
+    --walnut: #6B4F3A;
+    --espresso: #2E1F14;
+    --gold: #C4A35A;
+    --gold-light: #D4B978;
+    --sage: #8A9A7B;
+    --blush: #E8D5CC;
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'Jost', 'Helvetica Neue', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--espresso);
+    background: var(--warm-white);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ========== ANNOUNCEMENT BAR ========== */
+  .announcement-bar {
+    background: var(--espresso);
+    color: var(--sand);
+    text-align: center;
+    padding: 10px 20px;
+    font-size: 12px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+  .announcement-bar span { color: var(--gold-light); }
+
+  /* ========== NAVIGATION ========== */
+  nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 28px 60px;
+    background: var(--warm-white);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(180, 160, 138, 0.15);
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 32px;
+    font-weight: 300;
+    letter-spacing: 8px;
+    color: var(--espresso);
+    text-transform: uppercase;
+  }
+  .nav-logo em {
+    font-style: italic;
+    color: var(--gold);
+    letter-spacing: 2px;
+  }
+
+  /* ========== HERO ========== */
+  .hero {
+    min-height: 92vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 80px 80px 100px;
+    position: relative;
+    z-index: 2;
+  }
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+    font-weight: 500;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.3s forwards;
+  }
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(42px, 5vw, 68px);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--espresso);
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.5s forwards;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--walnut);
+  }
+  .hero-subtitle {
+    font-size: 17px;
+    line-height: 1.8;
+    color: var(--clay);
+    max-width: 440px;
+    margin-bottom: 48px;
+    font-weight: 300;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.7s forwards;
+  }
+  .hero-cta-group {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.9s forwards;
+  }
+
+  .hero-visual {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--blush) 0%, var(--sand) 50%, var(--clay) 100%);
+  }
+  .hero-visual::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 30% 40%, rgba(196, 163, 90, 0.15), transparent),
+      radial-gradient(ellipse 60% 80% at 70% 70%, rgba(184, 160, 138, 0.2), transparent);
+    z-index: 1;
+  }
+  .hero-visual-inner {
+    position: absolute;
+    inset: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+  }
+  .hero-fabric-display {
+    width: 100%;
+    height: 100%;
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 40px 80px rgba(46, 31, 20, 0.15);
+  }
+  .fabric-texture {
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(255,255,255,0.04) 2px,
+        rgba(255,255,255,0.04) 4px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 2px,
+        rgba(255,255,255,0.03) 2px,
+        rgba(255,255,255,0.03) 4px
+      ),
+      linear-gradient(160deg, #E8DDD3 0%, #D8CCC0 30%, #C8B8A8 60%, #BCA898 100%);
+    animation: fabricShimmer 8s ease-in-out infinite;
+  }
+  .fabric-fold {
+    position: absolute;
+    width: 200%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transform: rotate(-15deg);
+  }
+  .fabric-fold:nth-child(2) { top: 25%; left: -20%; }
+  .fabric-fold:nth-child(3) { top: 45%; left: -30%; }
+  .fabric-fold:nth-child(4) { top: 70%; left: -10%; }
+  .fabric-badge {
+    position: absolute;
+    bottom: 40px;
+    right: 40px;
+    background: rgba(46, 31, 20, 0.85);
+    backdrop-filter: blur(10px);
+    color: var(--sand);
+    padding: 16px 24px;
+    border-radius: 2px;
+    z-index: 3;
+    text-align: center;
+  }
+  .fabric-badge-number {
+    font-family: var(--font-display);
+    font-size: 36px;
+    font-weight: 300;
+    color: var(--gold-light);
+    line-height: 1;
+  }
+  .fabric-badge-label {
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* ========== BUTTONS ========== */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 36px;
+    background: var(--espresso);
+    color: var(--ivory);
+    font-family: var(--font-body);
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    text-decoration: none;
+    font-weight: 400;
+  }
+  .btn-primary:hover {
+    background: var(--walnut);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(46, 31, 20, 0.2);
+  }
+  .btn-primary .arrow {
+    transition: transform 0.3s ease;
+  }
+  .btn-primary:hover .arrow {
+    transform: translateX(4px);
+  }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 15px 34px;
+    background: transparent;
+    color: var(--espresso);
+    font-family: var(--font-body);
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border: 1px solid var(--sand);
+    cursor: pointer;
+    transition: all 0.4s ease;
+    text-decoration: none;
+    font-weight: 400;
+  }
+  .btn-outline:hover {
+    border-color: var(--espresso);
+    background: rgba(46, 31, 20, 0.03);
+  }
+
+  /* ========== MARQUEE ========== */
+  .marquee-section {
+    padding: 24px 0;
+    background: var(--espresso);
+    overflow: hidden;
+    position: relative;
+  }
+  .marquee-track {
+    display: flex;
+    gap: 60px;
+    animation: marquee 30s linear infinite;
+    width: max-content;
+  }
+  .marquee-item {
+    font-family: var(--font-display);
+    font-size: 14px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--sand);
+    white-space: nowrap;
+    opacity: 0.7;
+  }
+  .marquee-item .dot {
+    display: inline-block;
+    width: 4px;
+    height: 4px;
+    background: var(--gold);
+    border-radius: 50%;
+    margin: 0 24px;
+    vertical-align: middle;
+  }
+
+  /* ========== STORY SECTION ========== */
+  .story-section {
+    padding: 140px 100px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: center;
+    background: var(--warm-white);
+    position: relative;
+  }
+  .story-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1px;
+    height: 80px;
+    background: linear-gradient(to bottom, transparent, var(--sand));
+  }
+  .story-eyebrow {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    font-weight: 500;
+  }
+  .story-title {
+    font-family: var(--font-display);
+    font-size: clamp(32px, 3.5vw, 48px);
+    font-weight: 300;
+    line-height: 1.2;
+    color: var(--espresso);
+    margin-bottom: 32px;
+  }
+  .story-text {
+    font-size: 16px;
+    line-height: 1.9;
+    color: var(--clay);
+    font-weight: 300;
+    margin-bottom: 20px;
+  }
+  .story-visual {
+    position: relative;
+  }
+  .story-card {
+    background: var(--ivory);
+    padding: 60px;
+    border-left: 3px solid var(--gold);
+    position: relative;
+  }
+  .story-card-quote {
+    font-family: var(--font-display);
+    font-size: 48px;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 20px;
+  }
+  .story-card-text {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 300;
+    line-height: 1.6;
+    color: var(--walnut);
+    font-style: italic;
+  }
+  .story-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin-top: 40px;
+  }
+  .stat-item {
+    text-align: center;
+    padding: 28px;
+    background: var(--warm-white);
+    border: 1px solid rgba(180, 160, 138, 0.2);
+  }
+  .stat-number {
+    font-family: var(--font-display);
+    font-size: 36px;
+    font-weight: 300;
+    color: var(--gold);
+  }
+  .stat-label {
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--clay);
+    margin-top: 6px;
+  }
+
+  /* ========== PRODUCTS ========== */
+  .products-section {
+    padding: 120px 80px;
+    background: var(--ivory);
+    position: relative;
+  }
+  .products-section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--sand), transparent);
+  }
+  .section-header {
+    text-align: center;
+    margin-bottom: 80px;
+  }
+  .section-eyebrow {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    font-weight: 500;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(36px, 4vw, 52px);
+    font-weight: 300;
+    color: var(--espresso);
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .product-card {
+    background: var(--warm-white);
+    transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+  .product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 24px 48px rgba(46, 31, 20, 0.08);
+  }
+  .product-image {
+    height: 340px;
+    position: relative;
+    overflow: hidden;
+  }
+  .product-swatch {
+    position: absolute;
+    inset: 0;
+    transition: transform 0.6s ease;
+  }
+  .product-card:hover .product-swatch {
+    transform: scale(1.05);
+  }
+  .swatch-satin {
+    background:
+      repeating-linear-gradient(135deg, transparent, transparent 1px, rgba(255,255,255,0.08) 1px, rgba(255,255,255,0.08) 2px),
+      linear-gradient(160deg, #E8DDD3, #D4C5B2, #C8B8A8);
+  }
+  .swatch-percale {
+    background:
+      repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(255,255,255,0.05) 3px, rgba(255,255,255,0.05) 4px),
+      repeating-linear-gradient(90deg, transparent, transparent 3px, rgba(255,255,255,0.04) 3px, rgba(255,255,255,0.04) 4px),
+      linear-gradient(160deg, #F0EAE2, #E4DCD2, #D8CCC0);
+  }
+  .swatch-sage {
+    background:
+      repeating-linear-gradient(135deg, transparent, transparent 1px, rgba(255,255,255,0.06) 1px, rgba(255,255,255,0.06) 2px),
+      linear-gradient(160deg, #B8C8AD, #A0B290, #8A9A7B);
+  }
+  .product-tag {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: rgba(46, 31, 20, 0.85);
+    color: var(--sand);
+    padding: 6px 14px;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    backdrop-filter: blur(8px);
+  }
+  .product-info {
+    padding: 28px 28px 32px;
+  }
+  .product-name {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--espresso);
+    margin-bottom: 6px;
+  }
+  .product-material {
+    font-size: 12px;
+    color: var(--clay);
+    letter-spacing: 0.5px;
+    margin-bottom: 16px;
+    font-weight: 300;
+  }
+  .product-price-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+  .product-price {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 400;
+    color: var(--walnut);
+  }
+  .product-price-note {
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* ========== SIGNUP SECTION ========== */
+  .signup-section {
+    padding: 120px 80px;
+    background: var(--espresso);
+    color: var(--ivory);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .signup-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 50% 50% at 20% 50%, rgba(196, 163, 90, 0.06), transparent),
+      radial-gradient(ellipse 50% 50% at 80% 50%, rgba(107, 79, 58, 0.15), transparent);
+  }
+  .signup-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .signup-eyebrow {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 24px;
+    font-weight: 500;
+  }
+  .signup-title {
+    font-family: var(--font-display);
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 300;
+    color: var(--ivory);
+    margin-bottom: 20px;
+    line-height: 1.2;
+  }
+  .signup-text {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--sand);
+    font-weight: 300;
+    margin-bottom: 40px;
+  }
+
+  .signup-form {
+    display: flex;
+    gap: 0;
+    max-width: 500px;
+    margin: 0 auto 20px;
+  }
+  .signup-input {
+    flex: 1;
+    padding: 16px 24px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(212, 197, 178, 0.25);
+    border-right: none;
+    color: var(--ivory);
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+    outline: none;
+    transition: all 0.3s ease;
+  }
+  .signup-input::placeholder {
+    color: rgba(212, 197, 178, 0.5);
+  }
+  .signup-input:focus {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: var(--gold);
+  }
+  .signup-btn {
+    padding: 16px 32px;
+    background: var(--gold);
+    color: var(--espresso);
+    font-family: var(--font-body);
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border: 1px solid var(--gold);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .signup-btn:hover {
+    background: var(--gold-light);
+  }
+  .signup-note {
+    font-size: 12px;
+    color: rgba(212, 197, 178, 0.5);
+    font-weight: 300;
+  }
+
+  .signup-benefits {
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    margin-top: 48px;
+    flex-wrap: wrap;
+  }
+  .signup-benefit {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--sand);
+    font-weight: 300;
+  }
+  .benefit-icon {
+    width: 20px;
+    height: 20px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    color: var(--gold-light);
+  }
+
+  /* ========== PREORDER SECTION ========== */
+  .preorder-section {
+    padding: 120px 80px;
+    background: var(--warm-white);
+  }
+  .preorder-inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .preorder-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 20px;
+    background: rgba(196, 163, 90, 0.12);
+    border: 1px solid rgba(196, 163, 90, 0.3);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--walnut);
+    margin-bottom: 32px;
+  }
+  .preorder-badge .pulse {
+    width: 6px;
+    height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: pulse 2s ease infinite;
+  }
+  .preorder-title {
+    font-family: var(--font-display);
+    font-size: clamp(32px, 3.5vw, 46px);
+    font-weight: 300;
+    color: var(--espresso);
+    margin-bottom: 20px;
+    line-height: 1.2;
+  }
+  .preorder-text {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--clay);
+    font-weight: 300;
+    margin-bottom: 40px;
+    max-width: 600px;
+  }
+  .preorder-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    margin-bottom: 48px;
+  }
+  .preorder-step {
+    position: relative;
+    padding: 32px;
+    background: var(--ivory);
+    border: 1px solid rgba(180, 160, 138, 0.15);
+  }
+  .step-number {
+    font-family: var(--font-display);
+    font-size: 42px;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+  .step-title {
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--espresso);
+    margin-bottom: 10px;
+  }
+  .step-desc {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--clay);
+    font-weight: 300;
+  }
+  .preorder-cta {
+    text-align: center;
+    padding-top: 20px;
+  }
+
+  /* ========== TRUST SECTION ========== */
+  .trust-section {
+    padding: 80px;
+    background: var(--ivory);
+    border-top: 1px solid rgba(180, 160, 138, 0.15);
+  }
+  .trust-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 48px;
+    max-width: 1000px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .trust-item {}
+  .trust-icon {
+    font-size: 28px;
+    margin-bottom: 14px;
+  }
+  .trust-label {
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--walnut);
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+  .trust-desc {
+    font-size: 13px;
+    color: var(--clay);
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  /* ========== FOOTER ========== */
+  footer {
+    padding: 60px 80px;
+    background: var(--espresso);
+    text-align: center;
+  }
+  .footer-logo {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 300;
+    letter-spacing: 6px;
+    color: var(--sand);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .footer-tagline {
+    font-size: 12px;
+    color: rgba(212, 197, 178, 0.4);
+    letter-spacing: 1px;
+    margin-bottom: 24px;
+    font-weight: 300;
+  }
+  .footer-links {
+    display: flex;
+    gap: 32px;
+    justify-content: center;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+  }
+  .footer-links a {
+    font-size: 12px;
+    color: var(--sand);
+    text-decoration: none;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    opacity: 0.5;
+    transition: opacity 0.3s;
+    font-weight: 300;
+  }
+  .footer-links a:hover { opacity: 1; }
+  .footer-copy {
+    font-size: 11px;
+    color: rgba(212, 197, 178, 0.25);
+    font-weight: 300;
+  }
+
+  /* ========== SUCCESS MODAL ========== */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(46, 31, 20, 0.7);
+    backdrop-filter: blur(8px);
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .modal-overlay.active {
+    display: flex;
+    opacity: 1;
+  }
+  .modal {
+    background: var(--warm-white);
+    padding: 60px;
+    max-width: 480px;
+    text-align: center;
+    position: relative;
+    transform: scale(0.95);
+    transition: transform 0.3s ease;
+  }
+  .modal-overlay.active .modal {
+    transform: scale(1);
+  }
+  .modal-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: var(--clay);
+    cursor: pointer;
+  }
+  .modal-icon {
+    width: 56px;
+    height: 56px;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+    font-size: 24px;
+    color: var(--gold);
+  }
+  .modal-title {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 300;
+    color: var(--espresso);
+    margin-bottom: 12px;
+  }
+  .modal-text {
+    font-size: 15px;
+    color: var(--clay);
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  /* ========== ANIMATIONS ========== */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fabricShimmer {
+    0%, 100% { filter: brightness(1); }
+    50% { filter: brightness(1.04); }
+  }
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.5); }
+  }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ========== RESPONSIVE ========== */
+  @media (max-width: 1024px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-content { padding: 80px 40px; }
+    .hero-visual { height: 400px; }
+    .hero-visual-inner { inset: 30px; }
+    .story-section { grid-template-columns: 1fr; padding: 80px 40px; gap: 60px; }
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
+    .preorder-steps { grid-template-columns: 1fr; }
+    .trust-grid { grid-template-columns: repeat(2, 1fr); }
+    nav { padding: 20px 30px; }
+  }
+  @media (max-width: 640px) {
+    .hero-content { padding: 60px 24px; }
+    .hero-cta-group { flex-direction: column; align-items: flex-start; }
+    .products-grid { grid-template-columns: 1fr; }
+    .signup-form { flex-direction: column; }
+    .signup-input { border-right: 1px solid rgba(212, 197, 178, 0.25); border-bottom: none; }
+    .signup-benefits { flex-direction: column; align-items: center; }
+    .trust-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .footer-links { flex-direction: column; gap: 16px; }
+    .products-section, .signup-section, .preorder-section, .trust-section { padding: 80px 24px; }
+    .story-section { padding: 80px 24px; }
+    .story-card { padding: 36px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="announcement-bar">
+  BLUND lancerer <span>efterår 2026</span> — Tilmeld dig og få <span>20% på din første ordre</span>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">BLUND <em>cph</em></div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">Dansk design · Tyrkisk håndværk</div>
+    <h1 class="hero-title">Tag en blund <em>i luksus</em></h1>
+    <p class="hero-subtitle">Premium sengetøj i håndsorteret tyrkisk bomuld. Vævet i Istanbul, designet i København. Til dig, der ikke går på kompromis med natten.</p>
+    <div class="hero-cta-group">
+      <a href="#signup" class="btn-primary">Få tidlig adgang <span class="arrow">→</span></a>
+      <a href="#products" class="btn-outline">Se kollektionen</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-visual-inner">
+      <div class="hero-fabric-display">
+        <div class="fabric-texture">
+          <div class="fabric-fold"></div>
+          <div class="fabric-fold"></div>
+          <div class="fabric-fold"></div>
+        </div>
+        <div class="fabric-badge">
+          <div class="fabric-badge-number">300</div>
+          <div class="fabric-badge-label">Thread count</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <span class="marquee-item">OEKO-TEX Certificeret <span class="dot"></span></span>
+    <span class="marquee-item">100% Tyrkisk Bomuld <span class="dot"></span></span>
+    <span class="marquee-item">Fri fragt over 500 kr <span class="dot"></span></span>
+    <span class="marquee-item">30 dages returret <span class="dot"></span></span>
+    <span class="marquee-item">Designet i København <span class="dot"></span></span>
+    <span class="marquee-item">Vævet i Istanbul <span class="dot"></span></span>
+    <span class="marquee-item">OEKO-TEX Certificeret <span class="dot"></span></span>
+    <span class="marquee-item">100% Tyrkisk Bomuld <span class="dot"></span></span>
+    <span class="marquee-item">Fri fragt over 500 kr <span class="dot"></span></span>
+    <span class="marquee-item">30 dages returret <span class="dot"></span></span>
+    <span class="marquee-item">Designet i København <span class="dot"></span></span>
+    <span class="marquee-item">Vævet i Istanbul <span class="dot"></span></span>
+  </div>
+</div>
+
+<!-- STORY -->
+<section class="story-section">
+  <div class="fade-in">
+    <div class="story-eyebrow">Vores historie</div>
+    <h2 class="story-title">Fra Istanbuls tekstilkvarter til dit soveværelse</h2>
+    <p class="story-text">I hjertet af Istanbul ligger Tekstilkent — Europas største engros-tekstilcenter. Her, mellem hundredvis af væverier og bomuldshandlere, fandt vi den perfekte bomuld til dit sengetøj.</p>
+    <p class="story-text">Tyrkisk bomuld er verdenskendt for sine ekstra lange fibre, der giver en naturlig blødhed og holdbarhed, som kun bliver bedre med tiden. Hver fiber bliver håndsorteret og vævet med omhu, der har rødder i århundreders håndværkstradition.</p>
+    <p class="story-text">Resultatet er sengetøj, der føles som en luksushotel-oplevelse — hver eneste nat.</p>
+  </div>
+  <div class="story-visual fade-in">
+    <div class="story-card">
+      <div class="story-card-quote">"</div>
+      <div class="story-card-text">God søvn er ikke luksus — det er en nødvendighed. Vi gør det bare til en fornøjelse.</div>
+    </div>
+    <div class="story-stats">
+      <div class="stat-item">
+        <div class="stat-number">300 TC</div>
+        <div class="stat-label">Trådtæthed</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">100%</div>
+        <div class="stat-label">Tyrkisk bomuld</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">OEKO-TEX</div>
+        <div class="stat-label">Certificeret</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">3–5</div>
+        <div class="stat-label">Dages levering</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products-section" id="products">
+  <div class="section-header fade-in">
+    <div class="section-eyebrow">Kollektion</div>
+    <h2 class="section-title">Vores første kollektion</h2>
+  </div>
+  <div class="products-grid">
+    <div class="product-card fade-in">
+      <div class="product-image">
+        <div class="product-swatch swatch-satin"></div>
+        <div class="product-tag">Bestseller</div>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Istanbul Satin</div>
+        <div class="product-material">300TC bomuldssatin · 140×200 cm</div>
+        <div class="product-price-row">
+          <div class="product-price">699 DKK</div>
+          <div class="product-price-note">Tidlig pris</div>
+        </div>
+      </div>
+    </div>
+    <div class="product-card fade-in">
+      <div class="product-image">
+        <div class="product-swatch swatch-percale"></div>
+        <div class="product-tag">Hotel-favorit</div>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Bosphorus Percale</div>
+        <div class="product-material">200TC percale-vævet · 140×200 cm</div>
+        <div class="product-price-row">
+          <div class="product-price">599 DKK</div>
+          <div class="product-price-note">Tidlig pris</div>
+        </div>
+      </div>
+    </div>
+    <div class="product-card fade-in">
+      <div class="product-image">
+        <div class="product-swatch swatch-sage"></div>
+        <div class="product-tag">Ny farve</div>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Istanbul Satin — Sage</div>
+        <div class="product-material">300TC bomuldssatin · 140×200 cm</div>
+        <div class="product-price-row">
+          <div class="product-price">699 DKK</div>
+          <div class="product-price-note">Tidlig pris</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SIGNUP -->
+<section class="signup-section" id="signup">
+  <div class="signup-inner fade-in">
+    <div class="signup-eyebrow">Eksklusiv adgang</div>
+    <h2 class="signup-title">Vær blandt de første</h2>
+    <p class="signup-text">Tilmeld dig vores venteliste og få 20% rabat på din første ordre, når vi lancerer til efteråret. Du får også tidlig adgang til nye farver og limited editions.</p>
+    <div class="signup-form" id="signupForm">
+      <input type="email" class="signup-input" placeholder="Din e-mailadresse" id="emailInput">
+      <button class="signup-btn" onclick="handleSignup()">Tilmeld</button>
+    </div>
+    <div class="signup-note">Vi sender max 2 mails om måneden. Ingen spam, kun skønhed.</div>
+    <div class="signup-benefits">
+      <div class="signup-benefit">
+        <div class="benefit-icon">✓</div>
+        20% på første ordre
+      </div>
+      <div class="signup-benefit">
+        <div class="benefit-icon">✓</div>
+        Tidlig adgang
+      </div>
+      <div class="signup-benefit">
+        <div class="benefit-icon">✓</div>
+        Gratis fragt ved lancering
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PREORDER -->
+<section class="preorder-section" id="preorder">
+  <div class="preorder-inner">
+    <div class="fade-in">
+      <div class="preorder-badge"><div class="pulse"></div> Forudbestilling åben</div>
+      <h2 class="preorder-title">Reserver dit sengesæt nu</h2>
+      <p class="preorder-text">Vær garanteret et sæt fra vores første produktion. Du betaler først, når vi sender. Ingen binding, fuld fleksibilitet.</p>
+    </div>
+    <div class="preorder-steps fade-in">
+      <div class="preorder-step">
+        <div class="step-number">1</div>
+        <div class="step-title">Reserver</div>
+        <div class="step-desc">Vælg dit foretrukne sengesæt og reservér din plads. Ingen betaling nu.</div>
+      </div>
+      <div class="preorder-step">
+        <div class="step-number">2</div>
+        <div class="step-title">Vi producerer</div>
+        <div class="step-desc">Dit sengesæt bliver vævet i vores atelier i Istanbul med den fineste tyrkiske bomuld.</div>
+      </div>
+      <div class="preorder-step">
+        <div class="step-number">3</div>
+        <div class="step-title">Modtag & nyd</div>
+        <div class="step-desc">Du betaler først ved afsendelse og modtager dit sengesæt direkte til døren.</div>
+      </div>
+    </div>
+    <div class="preorder-cta fade-in">
+      <a href="#signup" class="btn-primary">Reserver nu — 0 kr <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section class="trust-section">
+  <div class="trust-grid fade-in">
+    <div class="trust-item">
+      <div class="trust-icon">◎</div>
+      <div class="trust-label">OEKO-TEX</div>
+      <div class="trust-desc">Certificeret fri for skadelige stoffer</div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">↩</div>
+      <div class="trust-label">30 dages retur</div>
+      <div class="trust-desc">Fuld tilfredshed eller pengene retur</div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">✦</div>
+      <div class="trust-label">Premium kvalitet</div>
+      <div class="trust-desc">300 thread count tyrkisk bomuld</div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">♡</div>
+      <div class="trust-label">Dansk design</div>
+      <div class="trust-desc">Skabt i København, vævet i Istanbul</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">BLUND <em style="font-style:italic;color:#C4A35A;letter-spacing:2px">cph</em></div>
+  <div class="footer-tagline">Luksus-sengetøj i tyrkisk bomuld — blundcph.com</div>
+  <div class="footer-links">
+    <a href="#">Om os</a>
+    <a href="#">Materialer</a>
+    <a href="#">FAQ</a>
+    <a href="#">Kontakt</a>
+    <a href="#">Instagram</a>
+  </div>
+  <div class="footer-copy">© 2026 BLUND Copenhagen. Alle rettigheder forbeholdes.</div>
+</footer>
+
+<!-- SUCCESS MODAL -->
+<div class="modal-overlay" id="successModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <div class="modal-icon">✓</div>
+    <h3 class="modal-title">Du er på listen!</h3>
+    <p class="modal-text">Tak for din tilmelding. Vi sender dig en mail, når vi er klar til lancering — med din eksklusive 20% rabatkode.</p>
+  </div>
+</div>
+
+<script>
+  // Intersection Observer for fade-in animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Signup handler
+  function handleSignup() {
+    const email = document.getElementById('emailInput').value;
+    if (email && email.includes('@')) {
+      document.getElementById('successModal').classList.add('active');
+      document.getElementById('emailInput').value = '';
+    } else {
+      document.getElementById('emailInput').style.borderColor = '#C4A35A';
+      document.getElementById('emailInput').setAttribute('placeholder', 'Indtast en gyldig e-mail');
+    }
+  }
+
+  function closeModal() {
+    document.getElementById('successModal').classList.remove('active');
+  }
+
+  // Close modal on overlay click
+  document.getElementById('successModal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+
+  // Enter key for signup
+  document.getElementById('emailInput').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') handleSignup();
+  });
+</script>
+
+</body>
+</html>
