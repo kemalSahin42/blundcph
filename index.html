@@ -371,7 +371,7 @@ function track(event, data){
     if (event === "preorder_click") fbq('track','AddToCart',{content_name:VARIANT, value:Number(P), currency:'DKK'});
     if (event === "signup") fbq('track','Lead',{content_name:VARIANT, value:Number(P), currency:'DKK'});
   }
-  if (window.gtag) gtag('event', event, data);
+  if (window.gtag) gtag('event', event, Object.assign({transport_type:'beacon'}, data));
 }
 const consentBox = $("consent");
 const saved = safeGet("blund_consent");
@@ -405,6 +405,7 @@ $("form").addEventListener("submit", async e => {
     size: $("size").value, color: $("color").value, cta_source: lastSource,
     utm_source: params.get("utm_source")||"", utm_campaign: params.get("utm_campaign")||"", utm_content: params.get("utm_content")||""
   };
+  track("signup", {source:lastSource, size:props.size, color:props.color});
   try {
     if (CONFIG.KLAVIYO_PUBLIC_KEY && CONFIG.KLAVIYO_LIST_ID){
       const kHeaders = {"content-type":"application/vnd.api+json", "accept":"application/vnd.api+json", "revision":"2026-10-15"};
@@ -431,7 +432,6 @@ $("form").addEventListener("submit", async e => {
       console.log("[BLUND test] Klaviyo er ikke sat op endnu – tilmelding:", email, props);
     }
   } catch(err){ console.warn("Tilmelding fejlede", err); }
-  track("signup", {source:lastSource, size:props.size, color:props.color});
   $("form-view").style.display = "none";
   $("ok-view").style.display = "block";
 });
