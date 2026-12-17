@@ -142,7 +142,7 @@
         <p class="lead" id="lead">Blødt, let glansfuldt sengetøj i 100 % langfibret bomuld, designet i København. Uden logo, uden mønstre, uden mellemmand.</p>
 
         <div class="price-row">
-          <div class="price" id="price">699 kr.</div>
+          <div class="price" id="price">799 kr.</div>
           <div class="price-note" id="price-note">Dynebetræk 140×200 + pudebetræk 60×63</div>
         </div>
         <div class="price-note">Også i 140×220 (ekstra længde)</div>
@@ -199,7 +199,7 @@
       <p class="sub">Typiske vejledende priser for et sæt i bomuldssatin hos etablerede danske brands ligger på 900–1.400 kr.</p>
       <div class="compare">
         <div class="card"><p class="price-note">Etablerede premium-brands</p><div class="big">900–1.400 kr.</div><p>Pr. sæt, vejledende pris</p></div>
-        <div class="card hl"><p class="price-note">BLUND Copenhagen</p><div class="big" id="price-compare">699 kr.</div><p>Pr. sæt – direkte fra væveriet</p></div>
+        <div class="card hl"><p class="price-note">BLUND Copenhagen</p><div class="big" id="price-compare">799 kr.</div><p>Pr. sæt – direkte fra væveriet</p></div>
       </div>
     </div>
   </section>
@@ -291,10 +291,10 @@ const CONFIG = {
 };
 /* ======================================================================== */
 
-/* --- Varianter styres af URL: ?v=satin|percale&p=699|849 --- */
+/* --- Varianter styres af URL: ?v=satin|percale&p=799|899 --- */
 const params = new URLSearchParams(location.search);
 const V = (params.get("v") || "satin").toLowerCase() === "percale" ? "percale" : "satin";
-const P = ["699","849"].includes(params.get("p")) ? params.get("p") : "699";
+const P = ["799","899"].includes(params.get("p")) ? params.get("p") : "799";
 const VARIANT = `${V}-${P}`;
 
 const COPY = {
