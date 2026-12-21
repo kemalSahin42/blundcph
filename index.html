@@ -45,6 +45,7 @@
   .btn-primary{background:var(--navy);color:var(--cream)}
   .btn-primary:hover{background:#243a50}
   .btn-ghost{background:transparent;color:var(--navy);border:1px solid var(--navy)}
+  .btn-note{font-size:14px;color:#3d4955;margin-top:14px}
   .trust{display:flex;gap:18px;flex-wrap:wrap;margin-top:26px;font-size:13px;color:var(--muted)}
   .trust span::before{content:"✓ ";color:var(--navy)}
 
@@ -57,7 +58,7 @@
   .fabric .weave{background-image:var(--weave);opacity:.35}
   .fabric .tag{position:absolute;left:20px;bottom:20px;background:rgba(245,240,232,.92);padding:10px 14px;border-radius:10px;font-size:12px;color:var(--navy);letter-spacing:.04em}
   .fabric .tag b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:18px;font-weight:600}
-  .fabric .photo{width:100%;height:100%;object-fit:cover;object-position:50% 60%;display:block}
+  .fabric .photo{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
   .under-img{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px}
   .illu-note{font-size:11px;color:var(--muted);text-align:right}
   .swatches{display:flex;gap:10px}
@@ -92,7 +93,16 @@
   .final{text-align:center;background:var(--navy);color:var(--cream);border-top:0}
   .final h2{color:var(--cream)}
   .final .sub{color:rgba(245,240,232,.78);margin:0 auto}
-  .final .btn-primary{background:var(--cream);color:var(--navy);margin-top:28px}
+  .final .btn-primary{background:var(--cream);color:var(--navy)}
+  .mail-form{display:flex;gap:10px;max-width:480px;margin:28px auto 0;text-align:left}
+  .mail-form input{flex:1;min-width:0;font:inherit;padding:14px 20px;border-radius:999px;border:1px solid transparent;background:#fff;color:var(--ink)}
+  .mail-form .btn{white-space:nowrap}
+  .final .fine{color:rgba(245,240,232,.78)!important}
+  .final .form-error{color:#ffc9c2}
+  .form-error,.sheet .form-error{font-size:14px;color:#b3261e;margin:12px 0 0!important}
+  .form-error:empty{display:none}
+  .form-error a{color:inherit}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
   footer{padding:36px 0;font-size:13px;color:var(--muted);text-align:center}
   footer a{color:var(--muted)}
@@ -124,6 +134,7 @@
     .fabric{aspect-ratio:5/4}
     .grid3,.compare{grid-template-columns:1fr}
     section{padding:52px 0}
+    .mail-form{flex-direction:column}
   }
 </style>
 </head>
@@ -155,6 +166,7 @@
           <button class="btn btn-primary js-open" data-source="hero">Forudbestil</button>
           <a class="btn btn-ghost" href="#hvorfor">Læs mere</a>
         </div>
+        <p class="btn-note">Du betaler ikke noget nu. Få 15 % rabat, når vi lancerer i foråret 2027.</p>
         <div class="trust">
           <span>OEKO-TEX® Standard 100</span>
           <span>100 % langfibret bomuld</span>
@@ -168,7 +180,7 @@
           <div class="layer weave"></div>
           <div class="layer fold"></div>
           <div class="layer sheen"></div>
-          <img class="layer photo" id="photo" src="img/bed-sand.jpg" alt="Ensfarvet sengetøj i sand på en seng" width="1000" height="1246">
+          <img class="layer photo" id="photo" src="img/bed-sand-1.jpg" alt="Ensfarvet sengetøj i sand på en seng" width="655" height="819">
           <div class="tag"><b id="tag-name">Satin · Sand</b><span id="tag-sub">Blød · let glans · 300 TC</span></div>
         </div>
         <div class="under-img">
@@ -240,7 +252,19 @@
     <div class="wrap">
       <h2>Vær blandt de første</h2>
       <p class="sub">Skriv dig op og få 15 % rabat, når vi lancerer i foråret 2027. Ingen binding.</p>
-      <button class="btn btn-primary js-open" data-source="footer">Forudbestil med 15 % rabat</button>
+      <div id="mail-view">
+        <form class="mail-form" id="mail-form" novalidate>
+          <label class="sr-only" for="mail-email">E-mail</label>
+          <input id="mail-email" type="email" required placeholder="din@email.dk" autocomplete="email" aria-describedby="mail-error">
+          <button class="btn btn-primary" type="submit">Skriv mig op</button>
+        </form>
+        <p class="form-error" id="mail-error" role="alert"></p>
+        <p class="fine">Vi sender kun mails om lanceringen. Du kan afmelde dig når som helst.</p>
+      </div>
+      <div class="ok" id="mail-ok" role="status">
+        <div class="check" style="color:inherit">✓</div>
+        <p>Tak – du er skrevet op. Vi skriver til dig, så snart BLUND er klar.</p>
+      </div>
     </div>
   </section>
 </main>
@@ -263,6 +287,7 @@
         <div class="field"><label for="color">Farve</label>
           <select id="color"><option value="sand">Sand</option><option value="grey">Mørkegrå</option></select></div>
         <button class="btn btn-primary" type="submit" id="submit">Skriv mig op</button>
+        <p class="form-error" id="form-error" role="alert"></p>
         <p class="fine">Vi sender kun mails om lanceringen. Du kan afmelde dig når som helst.</p>
       </form>
     </div>
@@ -327,8 +352,8 @@ const COPY = {
     weave: "repeating-linear-gradient(0deg,rgba(0,0,0,.08) 0 1px,transparent 1px 2px),repeating-linear-gradient(90deg,rgba(255,255,255,.10) 0 1px,transparent 1px 2px)"
   }
 };
-const COLORS = { sand:{hex:"#C8B89A",label:"Sand",img:"img/bed-sand.jpg"}, grey:{hex:"#4b4f55",label:"Mørkegrå",img:"img/bed-grey.jpg"} };
-new Image().src = "img/bed-grey.jpg";
+const COLORS = { sand:{hex:"#C8B89A",label:"Sand",img:"img/bed-sand-1.jpg"}, grey:{hex:"#4b4f55",label:"Mørkegrå",img:"img/bed-grey-1.jpg"} };
+new Image().src = "img/bed-grey-1.jpg";
 
 const c = COPY[V];
 const $ = id => document.getElementById(id);
@@ -408,46 +433,65 @@ $("close").onclick = () => modal.classList.remove("open");
 modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") modal.classList.remove("open"); });
 
-$("form").addEventListener("submit", async e => {
-  e.preventDefault();
-  const email = $("email").value.trim();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ $("email").focus(); $("email").style.borderColor="#b3261e"; return; }
-  const btn = $("submit"); btn.disabled = true; btn.textContent = "Et øjeblik…";
-  const props = {
-    variant: VARIANT, weave: V, test_price: Number(P),
-    size: $("size").value, color: $("color").value, cta_source: lastSource,
-    utm_source: params.get("utm_source")||"", utm_campaign: params.get("utm_campaign")||"", utm_content: params.get("utm_content")||""
-  };
-  track("signup", {source:lastSource, size:props.size, color:props.color});
+/* --- Tilmelding: fælles for pop-up'en (Forudbestil) og mailfeltet nederst ---
+   signup_form = "forudbestil" | "mailfelt" skiller de to ad i GA4 og Klaviyo. */
+async function klaviyoPost(path, data){
+  const res = await fetch(`https://a.klaviyo.com/client/${path}?company_id=${CONFIG.KLAVIYO_PUBLIC_KEY}`, {
+    method: "POST",
+    headers: {"content-type":"application/vnd.api+json", "accept":"application/vnd.api+json", "revision":"2026-10-15"},
+    body: JSON.stringify({ data })
+  });
+  if (!res.ok) throw new Error(`Klaviyo ${path}: ${res.status}`);
+}
+async function signUp(email, props){
+  // 1) Tilmeld til ventelisten (marketing-samtykke). Fejler det, er personen ikke skrevet op.
+  await klaviyoPost("subscriptions", { type: "subscription", attributes: {
+    custom_source: `Landing page ${VARIANT} (${props.signup_form})`,
+    profile: { data: { type: "profile", attributes: { email,
+      subscriptions: { email: { marketing: { consent: "SUBSCRIBED" } } } } } }
+  }, relationships: { list: { data: { type: "list", id: CONFIG.KLAVIYO_LIST_ID } } } });
+  // 2) Gem variant, størrelse og farve som event. Personen er allerede skrevet op, så en fejl her vises ikke.
   try {
-    if (CONFIG.KLAVIYO_PUBLIC_KEY && CONFIG.KLAVIYO_LIST_ID){
-      const kHeaders = {"content-type":"application/vnd.api+json", "accept":"application/vnd.api+json", "revision":"2026-10-15"};
-      const kBase = "https://a.klaviyo.com/client";
-      // 1) Tilmeld til ventelisten (marketing-samtykke)
-      await fetch(`${kBase}/subscriptions?company_id=${CONFIG.KLAVIYO_PUBLIC_KEY}`, {
-        method: "POST", headers: kHeaders,
-        body: JSON.stringify({ data: { type: "subscription", attributes: {
-          custom_source: "Landing page " + VARIANT,
-          profile: { data: { type: "profile", attributes: { email,
-            subscriptions: { email: { marketing: { consent: "SUBSCRIBED" } } } } } }
-        }, relationships: { list: { data: { type: "list", id: CONFIG.KLAVIYO_LIST_ID } } } } })
-      });
-      // 2) Gem variant, størrelse og farve som event, så de kan segmenteres i Klaviyo
-      await fetch(`${kBase}/events?company_id=${CONFIG.KLAVIYO_PUBLIC_KEY}`, {
-        method: "POST", headers: kHeaders,
-        body: JSON.stringify({ data: { type: "event", attributes: {
-          properties: props,
-          metric: { data: { type: "metric", attributes: { name: "Waitlist signup" } } },
-          profile: { data: { type: "profile", attributes: { email } } }
-        } } })
-      });
-    } else {
-      console.log("[BLUND test] Klaviyo er ikke sat op endnu – tilmelding:", email, props);
+    await klaviyoPost("events", { type: "event", attributes: {
+      properties: props,
+      metric: { data: { type: "metric", attributes: { name: "Waitlist signup" } } },
+      profile: { data: { type: "profile", attributes: { email } } }
+    } });
+  } catch(err){ console.warn("Klaviyo-event fejlede", err); }
+}
+function setupSignup({form, email, error, view, ok, getProps}){
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const address = email.value.trim();
+    error.textContent = "";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)){
+      error.textContent = "Skriv en gyldig e-mail.";
+      email.focus(); return;
     }
-  } catch(err){ console.warn("Tilmelding fejlede", err); }
-  $("form-view").style.display = "none";
-  $("ok-view").style.display = "block";
-});
+    const btn = form.querySelector("button[type=submit]"), label = btn.textContent;
+    btn.disabled = true; btn.textContent = "Et øjeblik…";
+    const own = getProps();
+    try {
+      await signUp(address, Object.assign({
+        variant: VARIANT, weave: V, test_price: Number(P),
+        utm_source: params.get("utm_source")||"", utm_campaign: params.get("utm_campaign")||"", utm_content: params.get("utm_content")||""
+      }, own));
+    } catch(err){
+      console.warn("Tilmelding fejlede", err);
+      error.innerHTML = 'Det lykkedes ikke at skrive dig op. Prøv igen, eller skriv til <a href="mailto:hej@blundcph.com">hej@blundcph.com</a>.';
+      btn.disabled = false; btn.textContent = label;
+      return;
+    }
+    const {cta_source, ...rest} = own;
+    track("signup", Object.assign({source: cta_source}, rest));
+    view.style.display = "none";
+    ok.style.display = "block";
+  });
+}
+setupSignup({ form: $("form"), email: $("email"), error: $("form-error"), view: $("form-view"), ok: $("ok-view"),
+  getProps: () => ({ signup_form: "forudbestil", cta_source: lastSource, size: $("size").value, color: $("color").value }) });
+setupSignup({ form: $("mail-form"), email: $("mail-email"), error: $("mail-error"), view: $("mail-view"), ok: $("mail-ok"),
+  getProps: () => ({ signup_form: "mailfelt", cta_source: "mailfelt" }) });
 </script>
 </body>
 </html>
